@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recite from memory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Reem+Kufi:wght@600&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a1c);--ink:light-dark(#10282b,#e6f1f0);--mut:light-dark(#4c6467,#9db8b8);--line:light-dark(#d3e0df,#1f3d40);--soft:light-dark(#e9f3f2,#0e2a2d);--teal:light-dark(#0b5a60,#0a4349);--link:light-dark(#0b5a60,#7fd0d0);--red:light-dark(#b3243f,#ff8da0);--redbg:light-dark(#fbe9ec,#3a1620)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+header{background:var(--teal);color:#fff;padding:22px 0 18px}h1{font:600 clamp(28px,6vw,40px)/1.1 "Reem Kufi",sans-serif;margin:0}header p{color:#cfe6e5;margin:6px 0 0;font-size:14px}header a{color:#f6d9a0}
+.in{max-width:820px;margin:auto;padding-inline:16px}main{display:grid;gap:18px;padding-block:20px 80px}p{margin:0}.mut{color:var(--mut);font-size:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}select,input{font:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}input{width:90px}
+.b{font:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--link);border-radius:8px;background:none;color:var(--link);font-weight:600;cursor:pointer}.b.f{background:var(--teal);border-color:var(--teal);color:#fff}.b:disabled{opacity:.5}
+.mp{background:light-dark(#fffdf6,#0c2326);border:1px solid var(--line);outline:3px double light-dark(#9cc3c2,#2c5f63);outline-offset:-9px;border-radius:6px;padding:26px clamp(18px,5vw,48px) 22px}
+.mq{font-family:"Amiri Quran",serif;direction:rtl;font-size:clamp(24px,6.4vw,31px);line-height:2.3;text-align:justify;text-align-last:center;margin:0}
+.rw{border-radius:6px;transition:color .4s,background .4s}.rw.h{color:transparent;background:var(--soft)}.rw.cur{outline:2px solid var(--link);outline-offset:1px}.rw.err{background:var(--redbg);box-shadow:inset 0 -4px 0 var(--red)}.rw.fx{text-decoration:underline wavy var(--red);text-decoration-skip-ink:none}.rw.hn{text-decoration:underline dashed #c98a00;text-decoration-skip-ink:none}.ae{color:var(--link)}
+.rcm{background:var(--redbg);color:var(--red);font-weight:600;border-radius:8px;padding:10px 12px}[hidden]{display:none!important}
+.bis{font-family:"Amiri Quran",serif;text-align:center;font-size:26px;margin:0 0 10px}
+</style></head><body>
+<header><div class="in"><h1>Recite from memory</h1><p>Words appear as you recite them correctly. A wrong or missed word gets a red underline. <a id="back" href="#">Back to tracker</a></p></div></header>
+<main class="in">
+<div class="card"><div class="row"><label style="flex:1 1 200px">Surah<select id="su"></select></label><label>From ayah<input id="fa" type="number" min="1" inputmode="numeric"></label><label>To ayah<input id="ta" type="number" min="1" inputmode="numeric"></label><button class="b" id="load">Load</button></div></div>
+<div class="card"><p class="mut">Press Start and recite in Arabic. Each word appears once it is heard correctly, and the next ayah shows as you go. A wrong, missed or extra word gets a red underline and you cannot move on until you say it. This checks your words, not tajweed or how you pronounce each letter, so still recite to a teacher.</p>
+<p id="nosr" hidden><b>This browser has no speech recognition.</b> Use Safari on iPhone, or Chrome or Safari on a Mac.</p>
+<div class="row"><button class="b f" id="rcgo">Start reciting</button><button class="b" id="rchn">Show next word</button><button class="b" id="rcre">Start over</button></div>
+<p id="rcs" class="mut" role="status">Loading.</p><p id="rcm" class="rcm" role="alert" hidden></p></div>
+<div class="mp"><p class="bis" id="bis" hidden>بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p><p class="mq" lang="ar" id="rcp"></p></div>
+<details class="mut"><summary>If the microphone does not work</summary><p>On iPhone: Settings, General, Keyboard, turn on Enable Dictation, and make sure Arabic is one of your dictation languages. Then in Safari tap the aA button, Website Settings, Microphone, Allow. On Mac: in Chrome click the icon on the left of the address bar and allow the microphone. Speech is turned into text by Apple or Google, not by this page.</p></details>
+<p class="mut">Arabic text: Uthmani script via the quran-json project (from QuranEnc.com).</p>
+</main>
+<script src="recite.js"></script>
+</body></html>
